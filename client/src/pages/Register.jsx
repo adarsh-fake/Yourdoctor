@@ -26,22 +26,31 @@ function Register() {
     });
   };
 
-  const onUpload = async (element) => {
-    setLoading(true);
+const onUpload = async (element) => {
+    if (!element) return;
+    
     if (element.type === "image/jpeg" || element.type === "image/png") {
+      setLoading(true);
       const data = new FormData();
       data.append("file", element);
       data.append("upload_preset", process.env.REACT_APP_CLOUDINARY_PRESET);
       data.append("cloud_name", process.env.REACT_APP_CLOUDINARY_CLOUD_NAME);
-      fetch(process.env.REACT_APP_CLOUDINARY_BASE_URL, {
-        method: "POST",
-        body: data,
-      })
-        .then((res) => res.json())
-        .then((data) => setFile(data.url.toString()));
-      setLoading(false);
+      
+      try {
+        const res = await fetch(process.env.REACT_APP_CLOUDINARY_BASE_URL, {
+          method: "POST",
+          body: data,
+        });
+        const uploadedData = await res.json();
+        setFile(uploadedData.url.toString());
+        toast.success("Image uploaded successfully!");
+      } catch (error) {
+        console.error("Upload error:", error);
+        toast.error("Image upload failed");
+      } finally {
+        setLoading(false);
+      }
     } else {
-      setLoading(false);
       toast.error("Please select an image in jpeg or png format");
     }
   };
@@ -67,6 +76,19 @@ function Register() {
         return toast.error("Passwords do not match");
       }
 
+      // ... inside formSubmit, right after your if/else validation checks:
+
+const payloadData = {
+  firstname,
+  lastname,
+  email,
+  password,
+  pic: file,
+};
+
+// 🛑 ADD THIS LINE TO CHECK YOUR DATA
+console.log("DATA BEING SENT TO BACKEND:", payloadData); 
+
       await toast.promise(
         axios.post("/user/register", {
           firstname,
@@ -83,7 +105,7 @@ function Register() {
         }
       );
       return navigate("/login");
-    } catch (error) {}
+    } catch (error) {console.log(error);}
   };
 
   return (

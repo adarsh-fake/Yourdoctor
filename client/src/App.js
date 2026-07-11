@@ -1,3 +1,4 @@
+import TestUsers from "./test";
 import "./styles/app.css";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import Login from "./pages/Login";
@@ -18,13 +19,18 @@ const Error = lazy(() => import("./pages/Error"));
 
 function App() {
   return (
+    <div>
     <Router>
       <Toaster />
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route
             path="/login"
-            element={<Login />}
+            element={
+            <Public>
+             <Login />
+             </Public>
+            }
           />
           <Route
             path="/register"
@@ -113,6 +119,7 @@ function App() {
         </Routes>
       </Suspense>
     </Router>
+    </div>
   );
 }
 

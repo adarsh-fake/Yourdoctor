@@ -61,7 +61,7 @@ const completed = async (req, res) => {
 
     const usernotification = Notification({
       userId: req.locals,
-      content: `Your appointment with ${req.body.doctorname} has been completed`,
+      content: `Your appointment with ${req.body.doctorname} has been completed bsdk gandu`,
     });
 
     await usernotification.save();

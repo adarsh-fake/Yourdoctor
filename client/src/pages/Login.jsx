@@ -48,11 +48,12 @@ function Login() {
           loading: "Logging user...",
         }
       );
+      console.log("BACKEND RESPONSE DATA:", data);
       localStorage.setItem("token", data.token);
       dispatch(setUserInfo(jwt_decode(data.token).userId));
       getUser(jwt_decode(data.token).userId);
     } catch (error) {
-      return error;
+      console.log("LOGIN ERROR:", error);
     }
   };
 

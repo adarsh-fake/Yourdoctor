@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState , useCallback} from "react";
 import Empty from "../components/Empty";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
@@ -17,7 +17,7 @@ const Appointments = () => {
   const { loading } = useSelector((state) => state.root);
   const { userId } = jwt_decode(localStorage.getItem("token"));
 
-  const getAllAppoint = async (e) => {
+const getAllAppoint = useCallback(async () => {
     try {
       dispatch(setLoading(true));
       const temp = await fetchData(
@@ -26,11 +26,11 @@ const Appointments = () => {
       setAppointments(temp);
       dispatch(setLoading(false));
     } catch (error) {}
-  };
+  }, [dispatch, userId]);
 
-  useEffect(() => {
+useEffect(() => {
     getAllAppoint();
-  }, []);
+  }, [getAllAppoint]); 
 
   const complete = async (ele) => {
     try {

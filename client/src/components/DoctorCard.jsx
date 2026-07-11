@@ -5,7 +5,7 @@ import { toast } from "react-hot-toast";
 
 const DoctorCard = ({ ele }) => {
   const [modalOpen, setModalOpen] = useState(false);
-  const [token, setToken] = useState(localStorage.getItem("token") || "");
+  const [token] = useState(localStorage.getItem("token") || "");
 
   const handleModal = () => {
     if (token === "") {

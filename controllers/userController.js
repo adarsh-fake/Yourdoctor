@@ -16,7 +16,6 @@ const getuser = async (req, res) => {
 const getallusers = async (req, res) => {
   try {
     const users = await User.find()
-      .find({ _id: { $ne: req.locals } })
       .select("-password");
     return res.send(users);
   } catch (error) {
@@ -41,7 +40,7 @@ const login = async (req, res) => {
       { userId: emailPresent._id, isAdmin: emailPresent.isAdmin },
       process.env.JWT_SECRET,
       {
-        expiresIn: "2 days",
+        expiresIn: "1d",
       }
     );
     return res.status(201).send({ msg: "User logged in successfully", token });

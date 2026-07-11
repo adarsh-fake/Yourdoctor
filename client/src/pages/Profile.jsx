@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import "../styles/profile.css";
 import axios from "axios";
 import toast from "react-hot-toast";
@@ -27,7 +27,7 @@ function Profile() {
     confpassword: "",
   });
 
-  const getUser = async () => {
+const getUser = useCallback(async () => {
     try {
       dispatch(setLoading(true));
       const temp = await fetchData(`/user/getuser/${userId}`);
@@ -41,11 +41,11 @@ function Profile() {
       setFile(temp.pic);
       dispatch(setLoading(false));
     } catch (error) {}
-  };
+  }, [dispatch, userId]);
 
-  useEffect(() => {
+useEffect(() => {
     getUser();
-  }, [dispatch]);
+  }, [getUser]);
 
   const inputChange = (e) => {
     const { name, value } = e.target;
@@ -198,22 +198,35 @@ function Profile() {
                 rows="2"
               ></textarea>
               <div className="form-same-row">
-                <input
-                  type="password"
-                  name="password"
-                  className="form-input"
-                  placeholder="Enter your password"
-                  value={formDetails.password}
-                  onChange={inputChange}
-                />
+              <div className="input-wrapper">
+                  <input
+                    type="password"
+                    name="password"
+                    className="form-input"
+                    value={formDetails.password}
+                    onChange={inputChange}
+                  />
+                  {formDetails.password === "" && (
+                    <span className="custom-placeholder">
+                       Enter your <span className="highlight-new">New</span> password
+                    </span>
+                  )}
+                </div>
+                <div className="input-wrapper">
                 <input
                   type="password"
                   name="confpassword"
                   className="form-input"
-                  placeholder="Confirm your password"
                   value={formDetails.confpassword}
                   onChange={inputChange}
-                />
+                  />
+                  {formDetails.confpassword === "" && (
+                    <span className="custom-placeholder">
+                       Confirm <span className="highlight-new">New</span> password
+                    </span>
+                  )}
+                
+                </div>
               </div>
               <button
                 type="submit"
